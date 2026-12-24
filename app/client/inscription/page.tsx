@@ -55,7 +55,8 @@ export default function InscriptionClient() {
       setChargement(false);
 
       setTimeout(() => {
-        router.push("/connexion");
+        router.push("/client/compte");
+        router.refresh();
       }, 1500);
     } catch {
       setErreur("Impossible de contacter le serveur");
@@ -365,7 +366,7 @@ export default function InscriptionClient() {
           <div style={{ flex: 1, height: "1.5px", backgroundColor: "#E2E8F0" }} />
         </div>
 
-        {/* Lien devenir vendeur — Orange (cohérent avec le lien inverse) */}
+        {/* Lien devenir vendeur */}
         <Link
           href="/vendeur/inscription"
           style={{
@@ -386,7 +387,7 @@ export default function InscriptionClient() {
           Je veux vendre
         </Link>
 
-                <p style={{
+        <p style={{
           textAlign: "center",
           fontSize: "11px",
           color: "#334155",
