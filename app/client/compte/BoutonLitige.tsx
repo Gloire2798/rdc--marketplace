@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { AlertTriangle, X, Send, Check } from "lucide-react";
 
 const RAISONS = [
@@ -12,7 +11,6 @@ const RAISONS = [
 ];
 
 export default function BoutonLitige({ commandeId }: { commandeId: string }) {
-  const router = useRouter();
   const [ouvert, setOuvert] = useState(false);
   const [raison, setRaison] = useState("");
   const [description, setDescription] = useState("");
@@ -64,7 +62,7 @@ export default function BoutonLitige({ commandeId }: { commandeId: string }) {
         setRaison("");
         setDescription("");
         setPhotoUrl("");
-        router.refresh();
+        window.location.reload();
       }, 2000);
     } catch {
       setErreur("Impossible de contacter le serveur");
@@ -128,41 +126,60 @@ export default function BoutonLitige({ commandeId }: { commandeId: string }) {
           >
             {succes ? (
               <div style={{ textAlign: "center", padding: "20px 0" }}>
-                <div style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: "56px",
-                  height: "56px",
-                  borderRadius: "50%",
-                  backgroundColor: "#DCFCE7",
-                  marginBottom: "12px",
-                }}>
+                <div
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    width: "56px",
+                    height: "56px",
+                    borderRadius: "50%",
+                    backgroundColor: "#DCFCE7",
+                    marginBottom: "12px",
+                  }}
+                >
                   <Check size={28} color="#16A34A" strokeWidth={3} />
                 </div>
-                <p style={{ fontSize: "14px", fontWeight: "900", color: "#0F172A", marginBottom: "4px" }}>
+                <p
+                  style={{
+                    fontSize: "14px",
+                    fontWeight: "900",
+                    color: "#0F172A",
+                    marginBottom: "4px",
+                  }}
+                >
                   Litige envoyé
                 </p>
-                <p style={{ fontSize: "11.5px", fontWeight: "700", color: "#57534E" }}>
+                <p
+                  style={{
+                    fontSize: "11.5px",
+                    fontWeight: "700",
+                    color: "#57534E",
+                  }}
+                >
                   L&apos;administration va traiter votre demande.
                 </p>
               </div>
             ) : (
               <>
-                <div style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  marginBottom: "14px",
-                }}>
-                  <h2 style={{
-                    fontSize: "15px",
-                    fontWeight: "900",
-                    color: "#0F172A",
+                <div
+                  style={{
                     display: "flex",
+                    justifyContent: "space-between",
                     alignItems: "center",
-                    gap: "6px",
-                  }}>
+                    marginBottom: "14px",
+                  }}
+                >
+                  <h2
+                    style={{
+                      fontSize: "15px",
+                      fontWeight: "900",
+                      color: "#0F172A",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "6px",
+                    }}
+                  >
                     <AlertTriangle size={16} color="#DC2626" strokeWidth={2.8} />
                     Signaler un problème
                   </h2>
@@ -182,19 +199,28 @@ export default function BoutonLitige({ commandeId }: { commandeId: string }) {
                 </div>
 
                 <form onSubmit={soumettre}>
-                  <label style={{
-                    display: "block",
-                    marginBottom: "6px",
-                    fontWeight: "900",
-                    fontSize: "11px",
-                    color: "#0F172A",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.4px",
-                  }}>
+                  <label
+                    style={{
+                      display: "block",
+                      marginBottom: "6px",
+                      fontWeight: "900",
+                      fontSize: "11px",
+                      color: "#0F172A",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.4px",
+                    }}
+                  >
                     Raison *
                   </label>
 
-                  <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginBottom: "12px" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "6px",
+                      marginBottom: "12px",
+                    }}
+                  >
                     {RAISONS.map((r) => (
                       <button
                         key={r.value}
@@ -203,8 +229,12 @@ export default function BoutonLitige({ commandeId }: { commandeId: string }) {
                         style={{
                           padding: "10px 12px",
                           borderRadius: "12px",
-                          border: raison === r.value ? "2px solid #0F172A" : "1.5px solid #D4C5A0",
-                          backgroundColor: raison === r.value ? "#0F172A" : "white",
+                          border:
+                            raison === r.value
+                              ? "2px solid #0F172A"
+                              : "1.5px solid #D4C5A0",
+                          backgroundColor:
+                            raison === r.value ? "#0F172A" : "white",
                           color: raison === r.value ? "white" : "#0F172A",
                           fontWeight: "800",
                           fontSize: "11.5px",
@@ -218,15 +248,17 @@ export default function BoutonLitige({ commandeId }: { commandeId: string }) {
                     ))}
                   </div>
 
-                  <label style={{
-                    display: "block",
-                    marginBottom: "6px",
-                    fontWeight: "900",
-                    fontSize: "11px",
-                    color: "#0F172A",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.4px",
-                  }}>
+                  <label
+                    style={{
+                      display: "block",
+                      marginBottom: "6px",
+                      fontWeight: "900",
+                      fontSize: "11px",
+                      color: "#0F172A",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.4px",
+                    }}
+                  >
                     Description * (min 10 caractères)
                   </label>
 
@@ -252,15 +284,17 @@ export default function BoutonLitige({ commandeId }: { commandeId: string }) {
                     }}
                   />
 
-                  <label style={{
-                    display: "block",
-                    marginBottom: "6px",
-                    fontWeight: "900",
-                    fontSize: "11px",
-                    color: "#0F172A",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.4px",
-                  }}>
+                  <label
+                    style={{
+                      display: "block",
+                      marginBottom: "6px",
+                      fontWeight: "900",
+                      fontSize: "11px",
+                      color: "#0F172A",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.4px",
+                    }}
+                  >
                     Lien photo (optionnel)
                   </label>
 
@@ -286,16 +320,18 @@ export default function BoutonLitige({ commandeId }: { commandeId: string }) {
                   />
 
                   {erreur && (
-                    <div style={{
-                      backgroundColor: "#FEE2E2",
-                      color: "#991B1B",
-                      padding: "10px",
-                      borderRadius: "12px",
-                      fontSize: "11px",
-                      fontWeight: "800",
-                      border: "1.5px solid #DC2626",
-                      marginBottom: "12px",
-                    }}>
+                    <div
+                      style={{
+                        backgroundColor: "#FEE2E2",
+                        color: "#991B1B",
+                        padding: "10px",
+                        borderRadius: "12px",
+                        fontSize: "11px",
+                        fontWeight: "800",
+                        border: "1.5px solid #DC2626",
+                        marginBottom: "12px",
+                      }}
+                    >
                       {erreur}
                     </div>
                   )}
@@ -332,4 +368,4 @@ export default function BoutonLitige({ commandeId }: { commandeId: string }) {
       )}
     </>
   );
-                    }
+}
