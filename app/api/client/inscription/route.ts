@@ -1,6 +1,7 @@
-import { NextResponse } from "next/server"; 
+import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
+import { createSession } from "@/lib/auth";
 import { normaliserTelephone, validerTelephone } from "@/lib/telephone";
 import { verifierRateLimitMemoire, getIP } from "@/lib/rateLimit";
 
@@ -49,7 +50,9 @@ export async function POST(request: Request) {
     if (!limiteIp.autorise) {
       const heures = Math.ceil((limiteIp.retryAfter || 0) / 3600);
       return NextResponse.json(
-        { erreur: `Trop de tentatives depuis ce réseau. Réessayez dans ${heures} heure(s).` },
+        {
+          erreur: `Trop de tentatives depuis ce réseau. Réessayez dans ${heures} heure(s).`,
+        },
         { status: 429 }
       );
     }
@@ -98,10 +101,14 @@ export async function POST(request: Request) {
       },
     });
 
+    // ✅ NOUVEAU : création de la session (auto-connexion)
+    await createSession(user.id);
+
     return NextResponse.json({
       succes: true,
       message: "Compte créé !",
       userId: user.id,
+      redirection: "/client/compte",
     });
   } catch (error) {
     console.error("Erreur inscription client:", error);
@@ -110,4 +117,4 @@ export async function POST(request: Request) {
       { status: 500 }
     );
   }
-  }
+}
